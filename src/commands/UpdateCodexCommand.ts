@@ -1,5 +1,4 @@
 import fs from "fs";
-import axios from "axios";
 import Command, { CommandData } from "./Command";
 import Application from "../Application";
 import { CLI } from "../lib/CLI";
@@ -7,6 +6,7 @@ import LuaDocBuilder from "../lib/LuaDocBuilder";
 import Codex from "../types/Codex";
 import Utils from "../lib/Utils";
 import path from "path";
+import { getJson } from "../lib/HttpClient";
 
 /**
  * A command that updates the codex
@@ -22,7 +22,7 @@ export default class UpdateCodexCommand implements Command {
     CLI.print('Downloading latest Codex version...');
 
     // Downloads the Codex from DU-OpenData
-    const updatedCodex = (await axios.get('https://raw.githubusercontent.com/wolfe-labs/DU-OpenData/main/dist/Lua/Codex.json')).data;
+    const updatedCodex = await getJson('https://raw.githubusercontent.com/wolfe-labs/DU-OpenData/main/dist/Lua/Codex.json');
 
     // Writes Codex file
     fs.writeFileSync(Application.getPath('Codex/Codex.json'), JSON.stringify(updatedCodex));

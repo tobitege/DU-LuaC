@@ -1,13 +1,12 @@
-import _, { head } from "lodash";
-import fs, { link } from "fs";
+import fs from "fs";
 import { CLI } from "../lib/CLI";
 import Project from "../types/Project";
 import Command, { CommandData } from "./Command";
-import ElementTypes, { ElementType, ElementTypeEvent } from "../types/ElementType";
+import ElementTypes, { ElementTypeEvent } from "../types/ElementType";
 import Application from "../Application";
 import path from "path";
 import GitIgnoreBuilder from "../lib/GitIgnoreBuilder";
-import Codex, { CodexClass } from "../types/Codex";
+import Codex from "../types/Codex";
 import BuildLinkedElement from "../types/BuildLinkedElement";
 
 function generateEventAutocompleteHints(elementName: string, elementClass: string, eventSignatures: ElementTypeEvent[], codex: Codex, headerLinkedElementEvents: string): string {
@@ -124,10 +123,8 @@ export default class AddCodeCompletionCommand implements Command {
     const elementTypes = ElementTypes.getAllTypes();
 
     // Gets a list of all linked elements on the project
-    const linkedElements = _.flatten(
-      project.getProjectBuilds()
-        .map((build) => build.getLinkedElements())
-    );
+    const linkedElements = project.getProjectBuilds()
+      .reduce<BuildLinkedElement[]>((elements, build) => elements.concat(build.getLinkedElements()), []);
 
     // Creates utility directory as needed
     if (!fs.existsSync(project.getUtilityDirectory())) fs.mkdirSync(project.getUtilityDirectory(), { recursive: true });

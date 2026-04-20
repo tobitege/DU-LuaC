@@ -1,4 +1,3 @@
-import _ from "lodash";
 import Project from "../types/Project";
 import Command, { CommandData } from "./Command";
 import { CLI } from "../lib/CLI";
@@ -17,12 +16,12 @@ export default class IgnoreNativeLibrariesCommand implements Command {
     const project = Project.load(process.cwd());
 
     // Updates list of ignored libraries
-    project.internalPaths = _.uniq(project.internalPaths.concat(
+    project.internalPaths = Array.from(new Set(project.internalPaths.concat(
       `autoconf/`,
       `cpml/`,
       `pl/`,
       `utils/event`,
-    ));
+    )));
 
     // Saves project
     project.save();

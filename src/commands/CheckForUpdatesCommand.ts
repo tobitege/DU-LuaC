@@ -2,10 +2,10 @@ import fs from 'fs';
 import path from "path";
 import Command, { CommandData } from "./Command";
 import semver from "semver";
-import axios from "axios";
 import { CLI } from "../lib/CLI";
 import ColorScheme from '../lib/ColorScheme';
 import Application from "../Application";
+import { getJson } from "../lib/HttpClient";
 
 export type UpdateInformation = {
   currentVersion: string,
@@ -46,7 +46,7 @@ export default class CheckForUpdatesCommand implements Command {
     if (!options.useCache || !latestVersion || !updateCache.lastUpdateCheck || Date.now() >= updateCache.lastUpdateCheck + timeBetweenChecks) {
       try {
         // Reads our most recent CLI package
-        const remotePackage = (await axios.get(`https://registry.npmjs.org/${currentPackage.name}`)).data;
+        const remotePackage = await getJson<any>(`https://registry.npmjs.org/${currentPackage.name}`);
         latestVersion = remotePackage['dist-tags'].latest;
 
         // Updates latest update info

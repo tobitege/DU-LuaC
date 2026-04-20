@@ -1,4 +1,3 @@
-import _ from 'lodash';
 import Codex, { CodexClass, CodexEvent, CodexMethod } from "../types/Codex";
 import { CLI } from "./CLI";
 import ColorScheme from "./ColorScheme";
@@ -55,7 +54,18 @@ export default class LuaDocBuilder {
       : {};
 
     // Applies our super class to current class
-    return _.merge(superClass, currentClass);
+    return {
+      ...superClass,
+      ...currentClass,
+      methods: {
+        ...(superClass.methods || {}),
+        ...(currentClass.methods || {}),
+      },
+      events: {
+        ...(superClass.events || {}),
+        ...(currentClass.events || {}),
+      },
+    };
   }
 
   /**
